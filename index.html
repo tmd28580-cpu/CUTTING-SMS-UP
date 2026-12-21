@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Production Report WhatsApp Sender</title>
+<style>
+*{box-sizing:border-box}body{margin:0;padding:20px 12px 36px;background:#edf2f7;color:#182235;font-family:Arial,system-ui,sans-serif}
+main{max-width:620px;margin:auto}.top{display:flex;align-items:center;gap:12px;margin:0 0 16px}.mark{width:46px;height:46px;border-radius:14px;background:#dcfce7;display:grid;place-items:center;font-size:23px}.top h1{font-size:21px;margin:0}.top p{font-size:12px;color:#64748b;margin:4px 0 0}
+.brand-header{display:flex;align-items:center;justify-content:center;gap:14px;margin:0 0 17px;padding:18px 14px;background:linear-gradient(135deg,#102b46,#174b5b);border-radius:16px;color:#fff;box-shadow:0 7px 18px #102b4622}
+.brand-logo{width:64px;height:64px;flex:0 0 64px;border:2px solid #d7f5e4;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#fff,#dcefe7);color:#123d42;box-shadow:inset 0 0 0 4px #174b5b;font-weight:900;font-size:21px;letter-spacing:-1px}
+.brand-name{text-align:center;line-height:1.2}
+.company{font-size:23px;font-weight:900;letter-spacing:1.7px}
+.department{font-size:13px;font-weight:750;letter-spacing:1.25px;margin-top:6px;color:#d4f5e3}
+.report-name{font-size:10px;letter-spacing:2px;margin-top:9px;color:#fff;font-weight:700}
+@media(max-width:400px){.brand-header{gap:10px;padding:15px 9px}.brand-logo{width:55px;height:55px;flex-basis:55px;font-size:18px}.company{font-size:19px}.department{font-size:11px;letter-spacing:.8px}.report-name{font-size:9px;letter-spacing:1.4px}}
+.card{background:white;border:1px solid #dce4ed;border-radius:16px;padding:17px;margin-bottom:13px;box-shadow:0 4px 14px #0f172a0a}
+h2{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:#526176;margin:0 0 13px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.field label{display:block;font-size:13px;font-weight:700;margin-bottom:5px;color:#344256}
+input{width:100%;height:42px;border:1px solid #cbd5e1;border-radius:9px;padding:8px 10px;background:#f8fafc;font-size:16px;color:#172033}
+input:focus{outline:2px solid #16a34a;border-color:transparent;background:white}
+.total{margin-top:12px;background:#ecfdf5;border:1px solid #bbf7d0;border-radius:10px;padding:12px;display:flex;justify-content:space-between;font-weight:800;color:#166534}
+.preview{white-space:pre-wrap;overflow-wrap:anywhere;background:#f8fafc;border:1px solid #dce4ed;border-radius:12px;padding:15px;font:13px/1.65 Arial,system-ui,sans-serif;color:#172033;min-height:270px}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}button{border:0;border-radius:10px;padding:13px 10px;font-size:14px;font-weight:750;cursor:pointer}.copy{background:#172033;color:white}.send{background:#16a34a;color:white}.status{text-align:center;color:#15803d;font-size:13px;min-height:18px;margin-top:9px}.hint{text-align:center;color:#64748b;font-size:12px;line-height:1.5;margin:9px 0 0}
+@media(max-width:400px){body{padding:13px 9px}.card{padding:14px}.grid{gap:8px}}
+</style>
+</head>
+<body><main>
+<header class="brand-header">
+  <div class="brand-logo"><span>UP</span></div>
+  <div class="brand-name">
+    <div class="company">UP APPAREL</div>
+    <div class="department">CUTTING DEPARTMENT</div>
+    <div class="report-name">DAILY PRODUCTION REPORT</div>
+  </div>
+</header>
+<section class="card">
+<h2>Line Input Balance (pcs)</h2>
+<div class="grid">
+<div class="field"><label>Line A</label><input id="lineA" type="number" min="0" value="1450"></div>
+<div class="field"><label>Line B</label><input id="lineB" type="number" min="0"></div>
+<div class="field"><label>Line C</label><input id="lineC" type="number" min="0"></div>
+<div class="field"><label>Line D</label><input id="lineD" type="number" min="0"></div>
+<div class="field"><label>Line E</label><input id="lineE" type="number" min="0" value="240"></div>
+<div class="field"><label>Line F</label><input id="lineF" type="number" min="0"></div>
+<div class="field"><label>Line G</label><input id="lineG" type="number" min="0"></div>
+</div><div class="total"><span>GRAND TOTAL</span><span id="total">1,690 PCS</span></div>
+</section>
+<section class="card"><h2>PDC (pcs)</h2><div class="grid">
+<div class="field"><label>Numbering PDC</label><input id="numPdc" type="number" min="0" value="4950"></div>
+<div class="field"><label>Big Part Bundle PDC</label><input id="bigPdc" type="number" min="0" value="4750"></div>
+<div class="field"><label>Small Part Bundle PDC</label><input id="smallPdc" type="number" min="0" value="5020"></div>
+</div></section>
+<section class="card"><h2>Balance (pcs)</h2><div class="grid">
+<div class="field"><label>Number Balance</label><input id="numBal" type="number" min="0" value="400"></div>
+<div class="field"><label>Big Part Bundle Balance</label><input id="bigBal" type="number" min="0" value="600"></div>
+<div class="field"><label>Small Part Bundle Balance</label><input id="smallBal" type="number" min="0" value="300"></div>
+</div></section>
+<section class="card"><h2>WhatsApp Message Preview</h2><pre class="preview" id="preview"></pre>
+<div class="actions"><button class="copy" id="copy">Copy Message</button><button class="send" id="send">Send WhatsApp</button></div>
+<div class="status" id="status"></div><p class="hint">WhatsApp opens with the formatted report. Review it and press Send.</p>
+</section></main>
+<script>
+const $=id=>document.getElementById(id), letters=["A","B","C","D","E","F","G"];
+const raw=id=>$(id).value.trim();
+const pcs=id=>raw(id)===""?"—":Number(raw(id)).toLocaleString()+" pcs";
+function report(){
+ let sum=0;
+ const lineRows=letters.map(x=>{let v=raw("line"+x);if(v!==""&&Number.isFinite(Number(v)))sum+=Number(v);return `${x}  :  ${v===""?"—":Number(v).toLocaleString()+" pcs"}`});
+ $("total").textContent=sum.toLocaleString()+" PCS";
+ // WhatsApp formatting uses *bold* and clean separators, not a plain unformatted dump.
+ return [
+ "📋 *DAILY PRODUCTION REPORT*",
+ "━━━━━━━━━━━━━━━━━━",
+ "📥 *LINE INPUT BALANCE*",
+ ...lineRows,
+ "━━━━━━━━━━━━━━━━━━",
+ `📊 *TOTAL INPUT : ${sum.toLocaleString()} PCS*`,
+ "",
+ "📦 *PDC STATUS*",
+ `🔢 Numbering PDC       : ${pcs("numPdc")}`,
+ `📦 Big Part Bundle PDC : ${pcs("bigPdc")}`,
+ `📦 Small Part Bundle PDC: ${pcs("smallPdc")}`,
+ "",
+ "━━━━━━━━━━━━━━━━━━",
+ "📌 *BALANCE STATUS*",
+ `🔢 Number Balance       : ${pcs("numBal")}`,
+ `📦 Big Part Bundle Balance : ${pcs("bigBal")}`,
+ `📦 Small Part Bundle Balance: ${pcs("smallBal")}`,
+ "━━━━━━━━━━━━━━━━━━"
+ ].join("\\n");
+}
+function update(){$("preview").textContent=report()}
+document.querySelectorAll("input").forEach(x=>x.addEventListener("input",()=>{$("status").textContent="";update()}));
+$("copy").onclick=async()=>{try{await navigator.clipboard.writeText(report());$("status").textContent="Formatted report copied."}catch(e){let t=document.createElement("textarea");t.value=report();document.body.appendChild(t);t.select();document.execCommand("copy");t.remove();$("status").textContent="Report copied."}};
+$("send").onclick=()=>{window.location.href="https://wa.me/?text="+encodeURIComponent(report());$("status").textContent="WhatsApp opened. Review and send the message."};
+update();
+</script></body></html>
